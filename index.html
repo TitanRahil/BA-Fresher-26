@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="en" class="app-locked">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#faf1e6" />
+  <title>BA Fresher 26 - Aaghaz-e-Rafaqat</title>
+
+  <!-- Apple-style squircle SVG favicon matching Aaghaz-e-Rafaqat -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232b1114'/%3E%3Cstop offset='100%25' stop-color='%23120709'/%3E%3C/linearGradient%3E%3ClinearGradient id='accent' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%238c1726'/%3E%3Cstop offset='100%25' stop-color='%23580912'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='14.5' fill='none' stroke='%23d4ac60' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='18' fill='url(%23accent)' stroke='%23d4ac60' stroke-opacity='0.65' stroke-width='1.5'/%3E%3Cpath d='M24 32.5l5.5 5.5L41 26.5' fill='none' stroke='%23fff8ef' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232b1114'/%3E%3Ccircle cx='90' cy='90' r='50' fill='%237a1421' stroke='%23d4ac60' stroke-width='4'/%3E%3Cpath d='M67 91l15 15 32-32' fill='none' stroke='%23fff8ef' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+
+  <!-- Phosphor Icons & Supabase JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Warm Parchment, Burgundy & Antique Gold Theme (Light Mode Only) */
+      --bg: #faf1e6;
+      --surface: #fffcf8;
+      --surface-elevated: #ffffff;
+      --surface-subtle: rgba(122, 20, 33, 0.065);
+      --surface-subtle-hover: rgba(122, 20, 33, 0.11);
+      --glass-bg: rgba(250, 241, 230, 0.85);
+      --glass-border: rgba(180, 134, 62, 0.22);
+      --glass-highlight: rgba(255, 253, 249, 0.9);
+      --hairline: rgba(138, 96, 52, 0.13);
+      --card-border: rgba(180, 134, 62, 0.22);
+      --card-shadow:
+        0 1px 3px rgba(88, 9, 18, 0.04),
+        0 10px 28px rgba(88, 9, 18, 0.055);
+
+      /* Typography Colors */
+      --text: #2b1114;
+      --text-secondary: #70524b;
+      --text-tertiary: #9a7c73;
+
+      /* Primary Accent: Velvety Crimson + Antique Gold Rim */
+      --accent: #7a1421;
+      --accent-hover: #630d18;
+      --accent-ring: rgba(122, 20, 33, 0.24);
+      --gold: #b88836;
+      --gold-soft: rgba(191, 146, 72, 0.14);
+      --gold-border: rgba(191, 146, 72, 0.34);
+      --food-text: #6e4b12;
+
+      /* Semantic Status Colors */
+      --entered-bg: #eaf6ee;
+      --entered-border: rgba(20, 122, 54, 0.22);
+      --entered-text: #147a36;
+      --entered-avatar-bg: #dcf4e3;
+      --entered-dot: #24a148;
+
+      --warn-bg: #fdeceb;
+      --warn-border: rgba(185, 28, 28, 0.25);
+      --warn-text: #a61b1b;
+
+      --danger-text: #b91c1c;
+
+      /* Toast Capsule */
+      --toast-bg: rgba(43, 17, 20, 0.93);
+      --toast-border: rgba(222, 184, 114, 0.34);
+      --toast-text: #fff8ef;
+
+      /* Alert Dialog Surface */
+      --alert-surface: rgba(255, 251, 246, 0.96);
+
+      /* Layout & Motion Tokens */
+      --radius-card: 22px;
+      --radius-control: 14px;
+      --radius-pill: 999px;
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
+      --spring-pop: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background: var(--bg);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(640px circle at 50% 0%, rgba(197, 155, 72, 0.11), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Sticky Top Navigation Bar (Web Frosted-Glass Approximation) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      background: var(--glass-bg);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .topbar,
+      .toast,
+      .alert-box {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--surface);
+      }
+      .toast {
+        background: #2b1114;
+      }
+    }
+
+    .topbar-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Live Status Capsule */
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 12px 0 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .live-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+
+    .live-dot.is-live {
+      background: var(--entered-dot);
+    }
+
+    .live-dot.is-live::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: var(--entered-dot);
+      opacity: 0.35;
+      animation: pulse-ring 2.2s ease-out infinite;
+    }
+
+    .live-dot.is-error {
+      background: var(--danger-text);
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 0.45; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Progress Ring + Counter Pill */
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 32px;
+      padding: 0 12px 0 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      font-size: 0.81rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .progress-ring {
+      width: 18px;
+      height: 18px;
+      transform: rotate(-90deg);
+      flex-shrink: 0;
+    }
+
+    .progress-ring-track {
+      fill: none;
+      stroke: var(--surface-subtle);
+      stroke-width: 2.5;
+    }
+
+    .progress-ring-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.55s var(--spring), stroke 0.3s ease;
+    }
+
+    .progress-ring-fill.is-complete {
+      stroke: var(--entered-dot);
+    }
+
+    .progress-total {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Sync Icon Button */
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: transform 0.18s var(--spring), background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-elevated);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn.is-syncing i {
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 18px 16px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    /* Heritage-Apple Summary Header Card */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(280px circle at 96% -10%, rgba(197, 155, 72, 0.16), transparent 68%),
+        var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-card);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        var(--card-shadow);
+      padding: 16px 18px 15px;
+      margin-bottom: 14px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 24px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--food-text);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+    }
+
+    .hero-percent {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-card h1 {
+      margin: 0;
+      font-size: clamp(1.55rem, 4.5vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+      color: var(--text);
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      margin: 3px 0 0;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-progress-track {
+      height: 6px;
+      width: 100%;
+      margin-top: 14px;
+      border-radius: 999px;
+      background: rgba(122, 20, 33, 0.08);
+      overflow: hidden;
+    }
+
+    .hero-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b88836 0%, #7a1421 100%);
+      transition: width 0.55s var(--spring), background 0.3s ease;
+    }
+
+    .hero-progress-fill.is-complete {
+      background: linear-gradient(90deg, #24a148 0%, #147a36 100%);
+    }
+
+    .hero-stats-row {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-stats-row strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Controls Stack: Search + iOS Segmented Control */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-leading {
+      position: absolute;
+      left: 14px;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      pointer-events: none;
+      display: flex;
+    }
+
+    #searchInput {
+      width: 100%;
+      height: 46px;
+      padding: 0 46px 0 40px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--card-border);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(88, 9, 18, 0.04);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    #searchInput::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    #searchInput:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px var(--accent-ring);
+    }
+
+    /* Hide native browser search clear icon so our iOS clear button stays clean */
+    #searchInput::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      pointer-events: none;
+      opacity: 0.85;
+      transition: opacity 0.15s ease;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    .search-box.has-value .kbd-hint,
+    #searchInput:focus ~ .kbd-hint {
+      opacity: 0;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--text-tertiary);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0.8);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.2s var(--spring), color 0.15s ease;
+    }
+
+    .clear-btn:hover {
+      color: var(--text-secondary);
+    }
+
+    .search-box.has-value .clear-btn {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    /* Authentic iOS Segmented Control with Sliding Thumb */
+    .segmented {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--hairline);
+      user-select: none;
+    }
+
+    .segmented-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      bottom: 3px;
+      width: calc((100% - 6px) / 2);
+      border-radius: 9px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--gold-border);
+      box-shadow:
+        0 1px 3px rgba(88, 9, 18, 0.08),
+        0 2px 6px rgba(88, 9, 18, 0.04);
+      transform: translateX(calc(var(--seg-index, 0) * 100%));
+      transition: transform 0.34s var(--spring);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .segmented button {
+      position: relative;
+      z-index: 2;
+      height: 35px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .segmented button[aria-selected="true"] {
+      color: var(--text);
+    }
+
+    .tab-count {
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(122, 20, 33, 0.08);
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .segmented button[aria-selected="true"] .tab-count {
+      background: var(--gold-soft);
+      color: var(--accent);
+    }
+
+    /* Setup Banner */
+    .setup-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .setup-banner strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .setup-banner code {
+      background: rgba(178, 80, 0, 0.12);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.84em;
+    }
+
+    /* Meta Row above Grouped List */
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      min-height: 26px;
+    }
+
+    /* iOS Inset Grouped List Surface */
+    .grouped-surface {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+
+    .guest-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      min-height: 72px;
+      transition: background-color 0.2s ease;
+    }
+
+    .guest-row.is-entered {
+      background: rgba(234, 246, 238, 0.45);
+    }
+
+    @media (hover: hover) {
+      .guest-row:hover {
+        background: rgba(191, 146, 72, 0.045);
+      }
+      .guest-row.is-entered:hover {
+        background: rgba(234, 246, 238, 0.72);
+      }
+    }
+
+    .guest-row + .guest-row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 68px;
+      right: 0;
+      height: 1px;
+      background: var(--hairline);
+    }
+
+    .guest-row.animate-in {
+      animation: row-enter 0.36s var(--spring-pop) both;
+      animation-delay: var(--stagger, 0ms);
+    }
+
+    @keyframes row-enter {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .guest-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    /* Circular Monogram Avatar */
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-subtle);
+      border: 1px solid var(--gold-border);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--spring);
+    }
+
+    .guest-row.is-entered .avatar {
+      background: var(--entered-avatar-bg);
+      border-color: var(--entered-border);
+      color: var(--entered-text);
+      font-size: 1.05rem;
+    }
+
+    .guest-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .guest-name {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      overflow-wrap: anywhere;
+      line-height: 1.3;
+    }
+
+    .guest-programme {
+      margin-top: 2px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.28;
+    }
+
+    .guest-meta {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .food-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 21px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--food-text);
+    }
+
+    .food-pill i {
+      font-size: 0.74rem;
+    }
+
+    .food-pill.is-no-food {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    /* Check-In Primary Crimson + Gold Rim Pill Button */
+    .btn-checkin {
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 16px;
+      border: 1px solid rgba(222, 184, 114, 0.58);
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #861624 0%, #650c17 100%);
+      color: #fff8ef;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 232, 198, 0.24),
+        0 4px 12px rgba(88, 9, 18, 0.16);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition:
+        filter 0.16s ease,
+        transform 0.18s var(--spring),
+        opacity 0.16s ease;
+    }
+
+    .btn-checkin:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-checkin:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .btn-checkin:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    /* Locked Already Entered Capsule */
+    .badge-entered {
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      background: var(--entered-bg);
+      border: 1px solid var(--entered-border);
+      color: var(--entered-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+    }
+
+    .badge-entered i {
+      font-size: 0.98rem;
+    }
+
+    /* Undo Pill Button (Checked In List) */
+    .btn-undo {
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      color: var(--danger-text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition:
+        background-color 0.16s ease,
+        transform 0.18s var(--spring),
+        opacity 0.16s ease;
+    }
+
+    .btn-undo:hover:not(:disabled) {
+      background: var(--surface-subtle-hover);
+    }
+
+    .btn-undo:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .btn-undo:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    /* Apple iOS Alert Confirmation Dialog */
+    .alert-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(43, 17, 20, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .alert-backdrop[hidden] {
+      display: none;
+    }
+
+    .alert-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .alert-box {
+      width: 100%;
+      max-width: 310px;
+      border-radius: 22px;
+      background: var(--alert-surface);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 22px 56px rgba(43, 17, 20, 0.22);
+      overflow: hidden;
+      text-align: center;
+      transform: scale(1.06);
+      transition: transform 0.26s var(--spring-pop);
+    }
+
+    .alert-backdrop.is-open .alert-box {
+      transform: scale(1);
+    }
+
+    .alert-body {
+      padding: 20px 20px 18px;
+    }
+
+    .alert-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .alert-desc {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      line-height: 1.42;
+      color: var(--text-secondary);
+    }
+
+    .alert-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .alert-actions button {
+      height: 46px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.94rem;
+      cursor: pointer;
+      padding: 0 10px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease;
+    }
+
+    .alert-actions button + button {
+      border-left: 1px solid var(--hairline);
+    }
+
+    .alert-actions button:hover {
+      background: var(--surface-subtle);
+    }
+
+    .alert-actions button:active {
+      background: var(--surface-subtle-hover);
+    }
+
+    .alert-cancel {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .alert-confirm {
+      color: var(--danger-text);
+      font-weight: 600;
+    }
+
+    .alert-confirm:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    @media (max-width: 375px) {
+      .guest-row {
+        padding: 12px 13px;
+        gap: 10px;
+      }
+      .guest-row + .guest-row::before {
+        left: 60px;
+      }
+      .avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 0.78rem;
+      }
+      .btn-checkin {
+        padding: 0 13px;
+        font-size: 0.82rem;
+      }
+      .badge-entered {
+        padding: 0 11px;
+        font-size: 0.78rem;
+      }
+    }
+
+    /* Skeleton Loader Rows */
+    .skeleton-bar {
+      border-radius: 6px;
+      background: linear-gradient(
+        90deg,
+        var(--surface-subtle) 25%,
+        var(--surface-subtle-hover) 50%,
+        var(--surface-subtle) 75%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+    }
+
+    .skeleton-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .skeleton-pill {
+      width: 92px;
+      height: 36px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Empty & Error States */
+    .empty-state {
+      padding: 46px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .empty-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 30ch;
+    }
+
+    .empty-action {
+      margin-top: 10px;
+      height: 34px;
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s var(--spring);
+    }
+
+    .empty-action:hover {
+      background: var(--surface-subtle-hover);
+    }
+
+    .empty-action:active {
+      transform: scale(0.96);
+    }
+
+    /* Dynamic Island Style Capsule Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(18px) scale(0.96);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--toast-bg);
+      border: 1px solid var(--toast-border);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      color: var(--toast-text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.24s ease, transform 0.32s var(--spring-pop);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .toast-icon {
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      display: flex;
+    }
+
+    .toast.is-success .toast-icon {
+      color: #30d158;
+    }
+
+    .toast.is-warn .toast-icon {
+      color: #ffd60a;
+    }
+
+    .toast.is-error .toast-icon {
+      color: #ff453a;
+    }
+
+    /* First-Visit Apple-Style Welcome & Passcode Gate */
+    html.app-locked .topbar,
+    html.app-locked main.container {
+      display: none;
+    }
+
+    .gate-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      min-height: 100dvh;
+      padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+      background:
+        radial-gradient(640px circle at 50% 18%, rgba(197, 155, 72, 0.14), transparent 65%),
+        var(--bg);
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 0.28s ease, transform 0.34s var(--spring-pop);
+    }
+
+    html.app-locked .gate-overlay {
+      display: flex;
+    }
+
+    .gate-overlay.is-unlocking {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.04),
+        0 20px 48px rgba(0, 0, 0, 0.08);
+      padding: 36px 26px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gate-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gate-step[hidden] {
+      display: none;
+    }
+
+    .gate-step.is-entering {
+      animation: gate-slide-in 0.34s var(--spring) both;
+    }
+
+    @keyframes gate-slide-in {
+      from {
+        opacity: 0;
+        transform: translateX(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .gate-emblem {
+      width: 60px;
+      height: 60px;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #2b1114 0%, #120709 100%);
+      border: 1px solid rgba(212, 172, 96, 0.45);
+      box-shadow: 0 10px 24px rgba(88, 9, 18, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      color: #fff8ef;
+      font-size: 1.55rem;
+    }
+
+    .gate-emblem-accent {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 1px solid rgba(212, 172, 96, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .gate-title {
+      margin: 0;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.032em;
+      line-height: 1.12;
+      color: var(--text);
+    }
+
+    .gate-subtitle {
+      margin: 8px 0 0;
+      font-size: 1.04rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text-secondary);
+    }
+
+    .gate-primary-btn {
+      width: 100%;
+      height: 48px;
+      margin-top: 28px;
+      border: 1px solid rgba(222, 184, 114, 0.55);
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #fff8ef;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 232, 198, 0.22),
+        0 6px 16px rgba(88, 9, 18, 0.16);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.16s ease, transform 0.18s var(--spring);
+    }
+
+    .gate-primary-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .gate-primary-btn:active {
+      transform: scale(0.97);
+    }
+
+    .gate-back-row {
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+      margin: -10px 0 12px -6px;
+    }
+
+    .gate-back-btn {
+      height: 32px;
+      padding: 0 10px 0 6px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: background-color 0.15s ease, transform 0.15s var(--spring);
+    }
+
+    .gate-back-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .gate-back-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pin-heading {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .pin-caption {
+      margin: 6px 0 22px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* 4-Slot Apple Passcode Field */
+    .pin-field {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 54px);
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .pin-field.is-shaking {
+      animation: pin-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes pin-shake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(5px); }
+      30%, 50%, 70% { transform: translateX(-7px); }
+      40%, 60% { transform: translateX(7px); }
+    }
+
+    .pin-box {
+      height: 60px;
+      border-radius: 15px;
+      background: var(--surface-subtle);
+      border: 1.5px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        border-color 0.16s ease,
+        background-color 0.16s ease,
+        box-shadow 0.16s ease,
+        transform 0.18s var(--spring);
+    }
+
+    .pin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--text);
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.18s var(--spring-pop), opacity 0.12s ease, background-color 0.16s ease;
+    }
+
+    .pin-box.is-filled .pin-dot {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .pin-field:focus-within .pin-box.is-active {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px var(--accent-ring);
+    }
+
+    .pin-field.is-error .pin-box {
+      border-color: var(--danger-text);
+    }
+
+    .pin-field.is-success .pin-box {
+      background: var(--entered-bg);
+      border-color: var(--entered-dot);
+    }
+
+    .pin-field.is-success .pin-dot {
+      background: var(--entered-text);
+    }
+
+    #passcodeInput {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: transparent;
+      caret-color: transparent;
+      font-size: 16px;
+      opacity: 0;
+      cursor: text;
+    }
+
+    .pin-error {
+      min-height: 20px;
+      margin: 12px 0 0;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--danger-text);
+    }
+
+    .poster-stage,
+    .gate-divider {
+      display: none;
+    }
+
+    /* Mobile-Only Bespoke Poster Welcome Screen (<= 767px) */
+    @media (max-width: 767px) {
+      .gate-overlay {
+        --poster-w: min(100vw, 480px, 67dvh);
+        padding: 0;
+        background: linear-gradient(180deg, #fce2c9 0%, #ffe6d0 50%, #f7ddc2 100%);
+      }
+
+      .poster-stage {
+        display: block;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: var(--poster-w);
+        transform: translateX(-50%);
+        pointer-events: none;
+        overflow: hidden;
+        transition: filter 0.3s ease, opacity 0.3s ease, transform 0.36s var(--spring);
+      }
+
+      .gate-overlay.is-password-step .poster-stage {
+        filter: blur(14px) brightness(0.92);
+        transform: translateX(-50%) scale(1.03);
+      }
+
+      .poster-lines {
+        position: absolute;
+        top: calc(var(--poster-w) * 0.25);
+        bottom: calc(var(--poster-w) * 0.16);
+        left: 0;
+        right: 0;
+        pointer-events: none;
+      }
+
+      .poster-lines::before,
+      .poster-lines::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1.5px;
+        background: linear-gradient(
+          180deg,
+          rgba(191, 146, 72, 0.52) 0%,
+          rgba(191, 146, 72, 0.38) 50%,
+          rgba(191, 146, 72, 0.52) 100%
+        );
+      }
+
+      .poster-lines::before {
+        left: 8.1%;
+      }
+
+      .poster-lines::after {
+        left: 90%;
+      }
+
+      .poster-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: calc(var(--poster-w) * 0.84);
+        background: url("./welcome-bg.jpg") top center / 100% auto no-repeat;
+        -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+      }
+
+      .poster-bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: calc(var(--poster-w) * 0.56);
+        background: url("./welcome-bg.jpg") bottom center / 100% auto no-repeat;
+        -webkit-mask-image: linear-gradient(to top, #000 68%, transparent 100%);
+        mask-image: linear-gradient(to top, #000 68%, transparent 100%);
+      }
+
+      .gate-overlay:not(.is-password-step) .gate-card {
+        max-width: var(--poster-w);
+        height: 100dvh;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .gate-overlay:not(.is-password-step) #gateWelcome {
+        flex: 1;
+        justify-content: center;
+        padding:
+          calc(var(--poster-w) * 0.57 + env(safe-area-inset-top))
+          clamp(24px, 11vw, 52px)
+          calc(var(--poster-w) * 0.25 + env(safe-area-inset-bottom));
+      }
+
+      .gate-overlay:not(.is-password-step) .gate-emblem,
+      .gate-overlay:not(.is-password-step) .gate-subtitle {
+        display: none;
+      }
+
+      .gate-overlay:not(.is-password-step) .gate-title {
+        font-size: clamp(1.38rem, calc(var(--poster-w) * 0.064), 1.85rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #630d17;
+      }
+
+      .gate-overlay:not(.is-password-step) .gate-divider {
+        display: block;
+        width: 56px;
+        height: 1.5px;
+        margin: 12px auto 0;
+        background: linear-gradient(90deg, transparent, #c59b48, transparent);
+      }
+
+      .gate-overlay:not(.is-password-step) #gateLoginBtn {
+        width: min(100%, 236px);
+        height: 50px;
+        margin-top: 22px;
+        background: linear-gradient(180deg, #7f1421 0%, #580912 100%);
+        border: 1px solid rgba(222, 184, 114, 0.62);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 232, 198, 0.28),
+          0 10px 26px rgba(88, 9, 18, 0.28),
+          0 2px 6px rgba(88, 9, 18, 0.16);
+        color: #fff8ef;
+        font-size: 0.98rem;
+        font-weight: 600;
+        letter-spacing: -0.005em;
+      }
+
+      .gate-overlay:not(.is-password-step) #gateLoginBtn:hover {
+        background: linear-gradient(180deg, #8b1725 0%, #640b15 100%);
+      }
+
+      .gate-overlay:not(.is-password-step) #gateLoginBtn:focus-visible {
+        box-shadow:
+          0 0 0 3.5px rgba(127, 20, 33, 0.35),
+          0 10px 26px rgba(88, 9, 18, 0.28);
+      }
+
+      /* Mobile Passcode Step Card */
+      .gate-overlay.is-password-step {
+        --danger-text: #b91c1c;
+        --entered-bg: #eaf8ee;
+        --entered-text: #147a36;
+        --entered-dot: #28cd41;
+        --accent-ring: rgba(127, 20, 33, 0.28);
+        padding: calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));
+      }
+
+      .gate-overlay.is-password-step .gate-card {
+        background: rgba(255, 250, 245, 0.94);
+        border: 1px solid rgba(191, 146, 72, 0.28);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 22px 54px rgba(88, 9, 18, 0.22);
+      }
+
+      .gate-overlay.is-password-step .gate-back-btn {
+        color: #70101b;
+      }
+
+      .gate-overlay.is-password-step .pin-heading {
+        color: #2b1416;
+      }
+
+      .gate-overlay.is-password-step .pin-caption {
+        color: #745650;
+      }
+
+      .gate-overlay.is-password-step .pin-box {
+        background: rgba(112, 16, 27, 0.08);
+      }
+
+      .gate-overlay.is-password-step .pin-dot {
+        background: #580912;
+      }
+
+      .gate-overlay.is-password-step .pin-field:focus-within .pin-box.is-active {
+        background: #ffffff;
+        border-color: #7f1421;
+        box-shadow: 0 0 0 3.5px rgba(127, 20, 33, 0.24);
+      }
+
+      .gate-overlay.is-password-step #gateUnlockBtn {
+        background: linear-gradient(180deg, #7f1421 0%, #580912 100%);
+        border: 1px solid rgba(222, 184, 114, 0.55);
+        color: #fff8ef;
+      }
+    }
+
+    /* Accessible Focus Ring */
+    button:focus-visible,
+    input:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3.5px var(--accent-ring);
+    }
+
+    #passcodeInput:focus-visible {
+      box-shadow: none;
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="gateOverlay" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="poster-stage" aria-hidden="true">
+      <div class="poster-lines"></div>
+      <div class="poster-top"></div>
+      <div class="poster-bottom"></div>
+    </div>
+
+    <div class="gate-card">
+      <div id="gateWelcome" class="gate-step">
+        <div class="gate-emblem" aria-hidden="true">
+          <div class="gate-emblem-accent">
+            <i class="ph-bold ph-check"></i>
+          </div>
+        </div>
+        <h1 class="gate-title" id="gateTitle">BA Fresher 26</h1>
+        <div class="gate-divider" aria-hidden="true"></div>
+        <p class="gate-subtitle">Aaghaz-e-Rafaqat</p>
+        <button id="gateLoginBtn" class="gate-primary-btn" type="button">
+          <span>Log in</span>
+          <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form id="gatePassword" class="gate-step" hidden novalidate>
+        <div class="gate-back-row">
+          <button id="gateBackBtn" class="gate-back-btn" type="button">
+            <i class="ph-bold ph-caret-left" aria-hidden="true"></i>
+            <span>Back</span>
+          </button>
+        </div>
+
+        <h2 class="pin-heading">Enter Passcode</h2>
+        <p class="pin-caption">BA Fresher 26 &middot; Aaghaz-e-Rafaqat</p>
+
+        <div class="pin-field" id="pinField">
+          <div class="pin-box is-active"><span class="pin-dot"></span></div>
+          <div class="pin-box"><span class="pin-dot"></span></div>
+          <div class="pin-box"><span class="pin-dot"></span></div>
+          <div class="pin-box"><span class="pin-dot"></span></div>
+          <input
+            id="passcodeInput"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            autocomplete="off"
+            aria-label="4-digit passcode"
+          />
+        </div>
+
+        <p class="pin-error" id="pinError" role="alert"></p>
+
+        <button id="gateUnlockBtn" class="gate-primary-btn" type="submit" style="margin-top: 14px;">
+          Unlock
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="live-pill" aria-live="polite">
+        <span class="live-dot" id="statusDot"></span>
+        <span id="statusText">Connecting</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="progress-pill" title="Checked in / Total guests">
+          <svg class="progress-ring" viewBox="0 0 20 20" aria-hidden="true">
+            <circle class="progress-ring-track" cx="10" cy="10" r="7.5"></circle>
+            <circle
+              class="progress-ring-fill"
+              id="progressRing"
+              cx="10"
+              cy="10"
+              r="7.5"
+              stroke-dasharray="47.12"
+              stroke-dashoffset="47.12"
+            ></circle>
+          </svg>
+          <span>
+            <span id="enteredCount">0</span>
+            <span class="progress-total">/ <span id="totalCount">0</span></span>
+          </span>
+        </div>
+
+        <button
+          id="refreshBtn"
+          class="icon-btn"
+          type="button"
+          aria-label="Sync attendee list"
+          title="Sync now"
+        >
+          <i class="ph-bold ph-arrows-clockwise" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card" aria-label="Event check-in summary">
+      <div class="hero-top-row">
+        <span class="hero-badge">
+          <i class="ph-bold ph-sparkle" aria-hidden="true"></i>
+          <span>Aaghaz-e-Rafaqat</span>
+        </span>
+        <span class="hero-percent" id="heroPercent">0% checked in</span>
+      </div>
+      <h1>BA Fresher 26</h1>
+      <p class="hero-subtitle">Tap a guest below to confirm entry and verify food status.</p>
+      <div class="hero-progress-track" aria-hidden="true">
+        <div class="hero-progress-fill" id="heroProgressFill"></div>
+      </div>
+      <div class="hero-stats-row">
+        <span><strong id="heroEnteredNum">0</strong> Entered</span>
+        <span><strong id="heroRemainingNum">0</strong> Remaining</span>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Search and filter guests">
+      <div class="search-box" id="searchBox">
+        <span class="search-leading" aria-hidden="true">
+          <i class="ph-bold ph-magnifying-glass"></i>
+        </span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search guest name"
+          aria-label="Search guest name"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        />
+        <span class="kbd-hint" aria-hidden="true">/</span>
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="Clear search">
+          <i class="ph-fill ph-x-circle" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="segmented" id="segmentedControl" role="tablist" aria-label="Filter attendees" style="--seg-index: 0;">
+        <div class="segmented-thumb" aria-hidden="true"></div>
+        <button type="button" role="tab" aria-selected="true" data-filter="all" data-index="0">
+          <span>All</span>
+          <span class="tab-count" id="tabAllCount">0</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="entered" data-index="1">
+          <span>Checked In</span>
+          <span class="tab-count" id="tabEnteredCount">0</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="setupBanner" class="setup-banner" style="display: none;">
+      <strong>Supabase keys not configured</strong>
+      Open <code>index.html</code> and add your <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code>.
+    </div>
+
+    <div class="list-header">
+      <span id="resultHint" aria-live="polite">Loading guest list...</span>
+    </div>
+
+    <div id="list" class="grouped-surface">
+      <div class="guest-row" aria-hidden="true">
+        <div class="guest-left">
+          <div class="skeleton-bar skeleton-avatar"></div>
+          <div class="guest-info">
+            <div class="skeleton-bar" style="width: 148px; height: 15px;"></div>
+            <div class="skeleton-bar" style="width: 168px; height: 11px; margin-top: 6px;"></div>
+            <div class="skeleton-bar" style="width: 84px; height: 14px; margin-top: 7px;"></div>
+          </div>
+        </div>
+        <div class="skeleton-bar skeleton-pill"></div>
+      </div>
+      <div class="guest-row" aria-hidden="true">
+        <div class="guest-left">
+          <div class="skeleton-bar skeleton-avatar"></div>
+          <div class="guest-info">
+            <div class="skeleton-bar" style="width: 124px; height: 15px;"></div>
+            <div class="skeleton-bar" style="width: 144px; height: 11px; margin-top: 6px;"></div>
+            <div class="skeleton-bar" style="width: 72px; height: 14px; margin-top: 7px;"></div>
+          </div>
+        </div>
+        <div class="skeleton-bar skeleton-pill"></div>
+      </div>
+      <div class="guest-row" aria-hidden="true">
+        <div class="guest-left">
+          <div class="skeleton-bar skeleton-avatar"></div>
+          <div class="guest-info">
+            <div class="skeleton-bar" style="width: 164px; height: 15px;"></div>
+            <div class="skeleton-bar" style="width: 152px; height: 11px; margin-top: 6px;"></div>
+            <div class="skeleton-bar" style="width: 96px; height: 14px; margin-top: 7px;"></div>
+          </div>
+        </div>
+        <div class="skeleton-bar skeleton-pill"></div>
+      </div>
+    </div>
+  </main>
+
+  <div
+    id="confirmOverlay"
+    class="alert-backdrop"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="confirmTitle"
+    aria-describedby="confirmDesc"
+    hidden
+  >
+    <div class="alert-box">
+      <div class="alert-body">
+        <h3 class="alert-title" id="confirmTitle">Reverse this check-in?</h3>
+        <p class="alert-desc" id="confirmDesc">
+          Reverse this check-in, the check-in was a mistake.
+        </p>
+      </div>
+      <div class="alert-actions">
+        <button id="confirmCancelBtn" class="alert-cancel" type="button">Cancel</button>
+        <button id="confirmProceedBtn" class="alert-confirm" type="button">Reverse</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-icon" id="toastIcon" aria-hidden="true"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // SUPABASE PROJECT CONFIGURATION
+    // =========================================================================
+    const SUPABASE_URL = "https://qeabkufrybygwgfuiwnd.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_T6981rFk_XVVml6GrG3hAg_pAYjevsg";
+    // =========================================================================
+
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 7.5; // 47.123889...
+
+    const isConfigured =
+      SUPABASE_URL.startsWith("https://") &&
+      SUPABASE_ANON_KEY &&
+      SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY";
+
+    const searchBox = document.getElementById("searchBox");
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const segmentedControl = document.getElementById("segmentedControl");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const listEl = document.getElementById("list");
+    const resultHintEl = document.getElementById("resultHint");
+    const enteredCountEl = document.getElementById("enteredCount");
+    const totalCountEl = document.getElementById("totalCount");
+    const heroPercentEl = document.getElementById("heroPercent");
+    const heroProgressFillEl = document.getElementById("heroProgressFill");
+    const heroEnteredNumEl = document.getElementById("heroEnteredNum");
+    const heroRemainingNumEl = document.getElementById("heroRemainingNum");
+    const tabAllCountEl = document.getElementById("tabAllCount");
+    const tabEnteredCountEl = document.getElementById("tabEnteredCount");
+    const progressRingEl = document.getElementById("progressRing");
+    const statusDotEl = document.getElementById("statusDot");
+    const statusTextEl = document.getElementById("statusText");
+    const setupBannerEl = document.getElementById("setupBanner");
+    const toastEl = document.getElementById("toast");
+    const toastIconEl = document.getElementById("toastIcon");
+    const toastMessageEl = document.getElementById("toastMessage");
+
+    const AUTO_SYNC_INTERVAL_MS = 2500;
+
+    let db = null;
+    let currentFilter = "all";
+    let searchTimer = null;
+    let toastTimer = null;
+    let syncIntervalId = null;
+    let attendees = [];
+    let shouldAnimateRows = true;
+    let lastRenderedSignature = null;
+    let isSyncing = false;
+    const inFlightIds = new Set();
+
+    function showToast(message, variant = "success") {
+      const iconClass =
+        variant === "warn"
+          ? "ph-fill ph-warning-circle"
+          : variant === "error"
+            ? "ph-fill ph-x-circle"
+            : "ph-fill ph-check-circle";
+
+      toastIconEl.innerHTML = `<i class="${iconClass}"></i>`;
+      toastMessageEl.textContent = message;
+      toastEl.className = `toast show is-${variant}`;
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2800);
+    }
+
+    function formatTime(isoString) {
+      if (!isoString) return "";
+      try {
+        return new Date(isoString).toLocaleTimeString([], {
+          hour: "numeric",
+          minute: "2-digit",
+        });
+      } catch {
+        return "";
+      }
+    }
+
+    function getInitials(name) {
+      const parts = (name || "").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return "?";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str ?? "";
+      return div.innerHTML;
+    }
+
+    function setConnectionStatus(state, label) {
+      statusDotEl.className = "live-dot" + (state === "live" ? " is-live" : state === "error" ? " is-error" : "");
+      statusTextEl.textContent = label;
+    }
+
+    function updateProgressRing(entered, total) {
+      const ratio = total > 0 ? Math.min(1, Math.max(0, entered / total)) : 0;
+      const offset = RING_CIRCUMFERENCE * (1 - ratio);
+      const isComplete = total > 0 && entered >= total;
+      const pct = Math.round(ratio * 100);
+      const remaining = Math.max(0, total - entered);
+
+      progressRingEl.style.strokeDashoffset = offset.toFixed(2);
+      progressRingEl.classList.toggle("is-complete", isComplete);
+
+      heroProgressFillEl.style.width = `${pct}%`;
+      heroProgressFillEl.classList.toggle("is-complete", isComplete);
+      heroPercentEl.textContent = `${pct}% checked in`;
+      heroEnteredNumEl.textContent = entered;
+      heroRemainingNumEl.textContent = remaining;
+      tabAllCountEl.textContent = total;
+      tabEnteredCountEl.textContent = entered;
+    }
+
+    async function fetchCounts() {
+      if (!db) return false;
+      const [{ count: total, error: e1 }, { count: entered, error: e2 }] = await Promise.all([
+        db.from("attendees").select("*", { count: "exact", head: true }),
+        db.from("attendees").select("*", { count: "exact", head: true }).eq("checked_in", true),
+      ]);
+
+      if (e1 || e2) return false;
+      if (typeof total === "number") totalCountEl.textContent = total;
+      if (typeof entered === "number") enteredCountEl.textContent = entered;
+
+      const t = Number(totalCountEl.textContent) || 0;
+      const e = Number(enteredCountEl.textContent) || 0;
+      updateProgressRing(e, t);
+      return true;
+    }
+
+    async function fetchAttendees(animate = false, options = {}) {
+      if (!db) return false;
+      const { silent = false } = options;
+      if (animate) shouldAnimateRows = true;
+
+      const query = searchInput.value.trim();
+
+      let req = db
+        .from("attendees")
+        .select("id, name, programme, food_status, checked_in, checked_in_at")
+        .order("checked_in", { ascending: true })
+        .order("name", { ascending: true })
+        .limit(250);
+
+      if (query) {
+        req = req.ilike("name", `%${query}%`);
+      }
+
+      if (currentFilter === "entered") {
+        req = req.eq("checked_in", true);
+      }
+
+      const { data, error } = await req;
+      if (error) {
+        setConnectionStatus("error", "Reconnecting");
+        if (!silent || lastRenderedSignature === null) {
+          lastRenderedSignature = null;
+          resultHintEl.textContent = "Unable to load guests";
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon"><i class="ph-bold ph-wifi-slash"></i></div>
+              <p class="empty-title">Could not load guest list</p>
+              <p class="empty-desc">${escapeHtml(error.message)}</p>
+              <button class="empty-action" type="button" onclick="syncAll()">Try again</button>
+            </div>
+          `;
+        }
+        return false;
+      }
+
+      const rows = data || [];
+      const signature =
+        `${currentFilter}::${query}::` +
+        rows
+          .map(
+            (p) =>
+              `${p.id}:${p.programme || ""}:${p.food_status || ""}:${p.checked_in ? 1 : 0}:${p.checked_in_at || ""}`
+          )
+          .join("|");
+
+      attendees = rows;
+      if (signature !== lastRenderedSignature) {
+        lastRenderedSignature = signature;
+        renderList();
+      }
+      return true;
+    }
+
+    function renderList() {
+      const query = searchInput.value.trim();
+
+      if (!attendees.length) {
+        resultHintEl.textContent = query ? "0 matches" : "0 guests";
+        if (query) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon"><i class="ph-bold ph-magnifying-glass"></i></div>
+              <p class="empty-title">No guest named "${escapeHtml(query)}"</p>
+              <p class="empty-desc">Check the spelling or clear the search filter to browse everyone.</p>
+              <button class="empty-action" type="button" onclick="clearSearch()">Clear search</button>
+            </div>
+          `;
+        } else if (currentFilter === "entered") {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon"><i class="ph-bold ph-user-check"></i></div>
+              <p class="empty-title">No checked-in guests yet</p>
+              <p class="empty-desc">Checked-in guests will appear here with an option to undo mistakes.</p>
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon"><i class="ph-bold ph-users"></i></div>
+              <p class="empty-title">No guests in list</p>
+              <p class="empty-desc">Import your CSV into the attendees table in Supabase to begin.</p>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      resultHintEl.textContent =
+        attendees.length === 250
+          ? "Showing first 250 matches. Type a name to narrow down."
+          : `Showing ${attendees.length} ${attendees.length === 1 ? "guest" : "guests"}`;
+
+      const animate = shouldAnimateRows;
+      shouldAnimateRows = false;
+      const isEnteredTab = currentFilter === "entered";
+
+      listEl.innerHTML = attendees
+        .map((person, index) => {
+          const entered = Boolean(person.checked_in);
+          const timeStr = formatTime(person.checked_in_at);
+          const initials = escapeHtml(getInitials(person.name));
+          const staggerDelay = Math.min(index * 24, 240);
+          const programme = person.programme ? escapeHtml(person.programme) : "";
+          const foodStatus = person.food_status ? person.food_status.trim() : "";
+          const isNoFood = foodStatus.toLowerCase() === "no food";
+
+          let rightAction = `<button class="btn-checkin" type="button" onclick="checkIn(${person.id})">Check In</button>`;
+          if (entered) {
+            rightAction = isEnteredTab
+              ? `<button class="btn-undo" type="button" onclick="requestUndo(${person.id})">
+                  <i class="ph-bold ph-arrow-counter-clockwise" aria-hidden="true"></i>
+                  <span>Undo</span>
+                </button>`
+              : `<div class="badge-entered" aria-label="Already entered">
+                  <i class="ph-fill ph-check-circle" aria-hidden="true"></i>
+                  <span>Already Entered</span>
+                </div>`;
+          }
+
+          return `
+            <div
+              class="guest-row ${entered ? "is-entered" : ""} ${animate ? "animate-in" : ""}"
+              data-id="${person.id}"
+              style="--stagger: ${staggerDelay}ms;"
+            >
+              <div class="guest-left">
+                <div class="avatar" aria-hidden="true">
+                  ${entered ? `<i class="ph-bold ph-check"></i>` : initials}
+                </div>
+                <div class="guest-info">
+                  <div class="guest-name">${escapeHtml(person.name)}</div>
+                  ${programme ? `<div class="guest-programme">${programme}</div>` : ""}
+                  <div class="guest-meta">
+                    <span>#${person.id}</span>
+                    ${
+                      foodStatus
+                        ? `<span class="food-pill ${isNoFood ? "is-no-food" : ""}">
+                            <i class="ph-bold ${isNoFood ? "ph-prohibit" : "ph-fork-knife"}" aria-hidden="true"></i>
+                            <span>${escapeHtml(foodStatus)}</span>
+                          </span>`
+                        : ""
+                    }
+                    ${
+                      entered && timeStr
+                        ? `<span>&middot;</span><span>Entered ${escapeHtml(timeStr)}</span>`
+                        : ""
+                    }
+                  </div>
+                </div>
+              </div>
+              ${rightAction}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function clearSearch() {
+      searchInput.value = "";
+      searchBox.classList.remove("has-value");
+      searchInput.focus();
+      fetchAttendees(true);
+    }
+
+    async function checkIn(id) {
+      if (!db || inFlightIds.has(id)) return;
+      inFlightIds.add(id);
+
+      const btn = document.querySelector(`.guest-row[data-id="${id}"] .btn-checkin`);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Checking...";
+      }
+
+      try {
+        // Atomic update: only succeeds if checked_in is still false
+        const { data, error } = await db
+          .from("attendees")
+          .update({
+            checked_in: true,
+            checked_in_at: new Date().toISOString(),
+          })
+          .eq("id", id)
+          .eq("checked_in", false)
+          .select("id, name, checked_in, checked_in_at");
+
+        if (error) {
+          showToast("Check-in failed: " + error.message, "error");
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "Check In";
+          }
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          const { data: latest } = await db
+            .from("attendees")
+            .select("id, name, checked_in, checked_in_at")
+            .eq("id", id)
+            .single();
+
+          const name = latest?.name || "Guest";
+          const time = formatTime(latest?.checked_in_at);
+          showToast(`${name} already entered${time ? " at " + time : ""}`, "warn");
+        } else {
+          showToast(`Checked in ${data[0].name}`, "success");
+        }
+
+        await Promise.all([fetchAttendees(false), fetchCounts()]);
+      } finally {
+        inFlightIds.delete(id);
+      }
+    }
+
+    // Undo Check-In Confirmation Flow
+    const confirmOverlay = document.getElementById("confirmOverlay");
+    const confirmDesc = document.getElementById("confirmDesc");
+    const confirmCancelBtn = document.getElementById("confirmCancelBtn");
+    const confirmProceedBtn = document.getElementById("confirmProceedBtn");
+    let pendingUndoId = null;
+
+    function requestUndo(id) {
+      const person = attendees.find((p) => p.id === id);
+      if (!person || !person.checked_in) return;
+
+      pendingUndoId = id;
+      confirmDesc.textContent = `Reverse this check-in for ${person.name}? Confirm only if the check-in was a mistake.`;
+      confirmProceedBtn.disabled = false;
+      confirmProceedBtn.textContent = "Reverse";
+      confirmOverlay.hidden = false;
+      requestAnimationFrame(() => {
+        confirmOverlay.classList.add("is-open");
+        confirmCancelBtn.focus();
+      });
+    }
+
+    function closeUndoDialog() {
+      if (confirmProceedBtn.disabled) return;
+      pendingUndoId = null;
+      confirmOverlay.classList.remove("is-open");
+      setTimeout(() => {
+        if (!confirmOverlay.classList.contains("is-open")) {
+          confirmOverlay.hidden = true;
+        }
+      }, 200);
+    }
+
+    async function confirmUndo() {
+      if (!db || pendingUndoId === null || inFlightIds.has(pendingUndoId)) return;
+      const id = pendingUndoId;
+      inFlightIds.add(id);
+      confirmProceedBtn.disabled = true;
+      confirmProceedBtn.textContent = "Reversing...";
+
+      try {
+        const { data, error } = await db
+          .from("attendees")
+          .update({
+            checked_in: false,
+            checked_in_at: null,
+          })
+          .eq("id", id)
+          .eq("checked_in", true)
+          .select("id, name");
+
+        if (error) {
+          showToast("Could not reverse check-in: " + error.message, "error");
+          confirmProceedBtn.disabled = false;
+          confirmProceedBtn.textContent = "Reverse";
+          return;
+        }
+
+        confirmProceedBtn.disabled = false;
+        closeUndoDialog();
+
+        if (!data || data.length === 0) {
+          showToast("Guest was already marked as not entered", "warn");
+        } else {
+          showToast(`Reversed check-in for ${data[0].name}`, "success");
+        }
+
+        await Promise.all([fetchAttendees(false), fetchCounts()]);
+      } finally {
+        inFlightIds.delete(id);
+      }
+    }
+
+    confirmCancelBtn.addEventListener("click", closeUndoDialog);
+    confirmProceedBtn.addEventListener("click", confirmUndo);
+    confirmOverlay.addEventListener("click", (e) => {
+      if (e.target === confirmOverlay) {
+        closeUndoDialog();
+      }
+    });
+
+    async function silentSync() {
+      if (!db || isSyncing || inFlightIds.size > 0) return;
+      if (document.visibilityState !== "visible") return;
+
+      isSyncing = true;
+      try {
+        const [okList, okCounts] = await Promise.all([
+          fetchAttendees(false, { silent: true }),
+          fetchCounts(),
+        ]);
+        if (okList && okCounts) {
+          setConnectionStatus("live", "Live Sync");
+        }
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function syncAll() {
+      if (!db || isSyncing) return;
+      isSyncing = true;
+      refreshBtn.classList.add("is-syncing");
+      try {
+        const [okList, okCounts] = await Promise.all([
+          fetchAttendees(false, { silent: false }),
+          fetchCounts(),
+        ]);
+        if (okList && okCounts) {
+          setConnectionStatus("live", "Live Sync");
+          showToast("List synced", "success");
+        }
+      } finally {
+        refreshBtn.classList.remove("is-syncing");
+        isSyncing = false;
+      }
+    }
+
+    // Search & Keyboard Shortcuts
+    searchInput.addEventListener("input", () => {
+      searchBox.classList.toggle("has-value", searchInput.value.length > 0);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => fetchAttendees(false), 120);
+    });
+
+    clearBtn.addEventListener("click", clearSearch);
+
+    document.addEventListener("keydown", (e) => {
+      if (document.documentElement.classList.contains("app-locked")) return;
+      if (!confirmOverlay.hidden) {
+        if (e.key === "Escape") closeUndoDialog();
+        return;
+      }
+      if (e.key === "/" && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === "Escape" && document.activeElement === searchInput && searchInput.value) {
+        clearSearch();
+      }
+    });
+
+    // Sliding iOS Segmented Control
+    segmentedControl.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        segmentedControl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        segmentedControl.style.setProperty("--seg-index", btn.dataset.index);
+        currentFilter = btn.dataset.filter;
+        fetchAttendees(true);
+      });
+    });
+
+    refreshBtn.addEventListener("click", syncAll);
+
+    // =========================================================================
+    // ACCESS GATE (STATIC PASSCODE ON EVERY LOAD/RELOAD)
+    // =========================================================================
+    const PASSCODE = "4567";
+
+    const gateOverlay = document.getElementById("gateOverlay");
+    const gateWelcome = document.getElementById("gateWelcome");
+    const gatePassword = document.getElementById("gatePassword");
+    const gateLoginBtn = document.getElementById("gateLoginBtn");
+    const gateBackBtn = document.getElementById("gateBackBtn");
+    const pinField = document.getElementById("pinField");
+    const pinBoxes = pinField.querySelectorAll(".pin-box");
+    const passcodeInput = document.getElementById("passcodeInput");
+    const pinError = document.getElementById("pinError");
+    let appInitialized = false;
+    let isUnlocking = false;
+    let autoVerifyTimer = null;
+
+    function syncPinBoxes(value) {
+      pinBoxes.forEach((box, i) => {
+        box.classList.toggle("is-filled", i < value.length);
+        box.classList.toggle("is-active", i === Math.min(value.length, 3));
+      });
+    }
+
+    function openPasswordStep() {
+      clearTimeout(autoVerifyTimer);
+      gateOverlay.classList.add("is-password-step");
+      gateWelcome.hidden = true;
+      gatePassword.hidden = false;
+      gatePassword.classList.remove("is-entering");
+      void gatePassword.offsetWidth;
+      gatePassword.classList.add("is-entering");
+      passcodeInput.value = "";
+      pinError.textContent = "";
+      pinField.classList.remove("is-error", "is-success", "is-shaking");
+      syncPinBoxes("");
+      passcodeInput.focus();
+    }
+
+    function backToWelcomeStep() {
+      clearTimeout(autoVerifyTimer);
+      gateOverlay.classList.remove("is-password-step");
+      gatePassword.hidden = true;
+      gateWelcome.hidden = false;
+      gateWelcome.classList.remove("is-entering");
+      void gateWelcome.offsetWidth;
+      gateWelcome.classList.add("is-entering");
+      passcodeInput.value = "";
+      pinError.textContent = "";
+      syncPinBoxes("");
+    }
+
+    function unlockApp() {
+      if (isUnlocking) return;
+      isUnlocking = true;
+      clearTimeout(autoVerifyTimer);
+
+      pinField.classList.remove("is-error");
+      pinField.classList.add("is-success");
+      pinError.textContent = "";
+
+      setTimeout(() => {
+        gateOverlay.classList.add("is-unlocking");
+        setTimeout(() => {
+          document.documentElement.classList.remove("app-locked");
+          gateOverlay.classList.remove("is-unlocking");
+          if (!appInitialized) {
+            init();
+          }
+        }, 240);
+      }, 160);
+    }
+
+    function triggerPinError(message) {
+      pinError.textContent = message;
+      pinField.classList.remove("is-shaking");
+      pinField.classList.add("is-error");
+      void pinField.offsetWidth;
+      pinField.classList.add("is-shaking");
+      setTimeout(() => {
+        passcodeInput.value = "";
+        syncPinBoxes("");
+        pinField.classList.remove("is-shaking");
+        passcodeInput.focus();
+      }, 360);
+    }
+
+    function verifyPasscode() {
+      if (isUnlocking) return;
+      clearTimeout(autoVerifyTimer);
+      const value = passcodeInput.value.trim();
+      if (value === PASSCODE) {
+        unlockApp();
+      } else if (value.length < 4) {
+        triggerPinError("Enter the 4-digit passcode.");
+      } else {
+        triggerPinError("Incorrect passcode. Try again.");
+      }
+    }
+
+    gateLoginBtn.addEventListener("click", openPasswordStep);
+    gateBackBtn.addEventListener("click", backToWelcomeStep);
+
+    passcodeInput.addEventListener("input", () => {
+      if (isUnlocking) return;
+      clearTimeout(autoVerifyTimer);
+      const cleaned = passcodeInput.value.replace(/\D/g, "").slice(0, 4);
+      if (passcodeInput.value !== cleaned) {
+        passcodeInput.value = cleaned;
+      }
+      pinField.classList.remove("is-error");
+      pinError.textContent = "";
+      syncPinBoxes(cleaned);
+
+      if (cleaned.length === 4) {
+        autoVerifyTimer = setTimeout(verifyPasscode, 110);
+      }
+    });
+
+    gatePassword.addEventListener("submit", (e) => {
+      e.preventDefault();
+      verifyPasscode();
+    });
+
+    // Boot
+    async function init() {
+      if (appInitialized) return;
+      appInitialized = true;
+
+      if (!isConfigured) {
+        setupBannerEl.style.display = "block";
+        setConnectionStatus("error", "Setup required");
+        resultHintEl.textContent = "Configuration needed";
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon"><i class="ph-bold ph-key"></i></div>
+            <p class="empty-title">Waiting for Supabase keys</p>
+            <p class="empty-desc">Add your project URL and publishable key inside index.html.</p>
+          </div>
+        `;
+        return;
+      }
+
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      setConnectionStatus("live", "Live Sync");
+
+      await Promise.all([fetchAttendees(true), fetchCounts()]);
+
+      // Fast background auto-sync + instant wake-up sync on tab focus/reconnect
+      if (!syncIntervalId) {
+        syncIntervalId = setInterval(silentSync, AUTO_SYNC_INTERVAL_MS);
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") silentSync();
+      });
+      window.addEventListener("focus", silentSync);
+      window.addEventListener("online", silentSync);
+
+      db.channel("attendees-live")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "attendees" },
+          () => {
+            silentSync();
+          }
+        )
+        .subscribe((status) => {
+          if (status === "SUBSCRIBED") {
+            setConnectionStatus("live", "Live Sync");
+          }
+        });
+    }
+
+    if (!document.documentElement.classList.contains("app-locked")) {
+      init();
+    }
+  </script>
+</body>
+</html>
