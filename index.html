@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#faf1e6" />
@@ -300,8 +301,9 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: flex;
-      align-items: center;
+      align-items: safe center;
       justify-content: center;
+      overflow-y: auto;
       padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
       opacity: 0;
       pointer-events: none;
@@ -320,8 +322,7 @@
     .sheet-card {
       width: 100%;
       max-width: 400px;
-      max-height: calc(100dvh - 32px);
-      overflow-y: auto;
+      margin: auto;
       background: var(--surface);
       border: 1px solid var(--card-border);
       border-radius: 26px;
@@ -329,6 +330,22 @@
       padding: 20px 20px 22px;
       transform: translateY(14px) scale(0.97);
       transition: transform 0.28s var(--spring-pop);
+    }
+
+    .form-duplicate-hint {
+      margin: 2px 0 0;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--food-text);
+      font-size: 0.77rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .form-duplicate-hint:empty {
+      display: none;
     }
 
     .sheet-backdrop.is-open .sheet-card {
@@ -1703,6 +1720,7 @@
     #passcodeInput {
       position: absolute;
       inset: 0;
+      z-index: 2;
       width: 100%;
       height: 100%;
       border: none;
@@ -1723,7 +1741,10 @@
     }
 
     .poster-stage,
-    .gate-divider {
+    .gate-divider,
+    .gate-kicker,
+    .gate-helper,
+    .gate-footnote {
       display: none;
     }
 
@@ -1833,25 +1854,66 @@
         display: none;
       }
 
+      .gate-overlay:not(.is-password-step) .gate-kicker {
+        display: block;
+        margin: 0 0 6px;
+        font-size: 0.69rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #8c622b;
+      }
+
       .gate-overlay:not(.is-password-step) .gate-title {
-        font-size: clamp(1.38rem, calc(var(--poster-w) * 0.064), 1.85rem);
+        font-size: clamp(1.42rem, calc(var(--poster-w) * 0.066), 1.88rem);
         font-weight: 700;
         letter-spacing: -0.02em;
         color: #630d17;
       }
 
       .gate-overlay:not(.is-password-step) .gate-divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 108px;
+        margin: 11px auto 0;
+      }
+
+      .gate-overlay:not(.is-password-step) .gate-divider::before,
+      .gate-overlay:not(.is-password-step) .gate-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #c59b48);
+      }
+
+      .gate-overlay:not(.is-password-step) .gate-divider::after {
+        background: linear-gradient(90deg, #c59b48, transparent);
+      }
+
+      .gate-overlay:not(.is-password-step) .gate-divider-diamond {
+        width: 5px;
+        height: 5px;
+        background: #b88836;
+        transform: rotate(45deg);
+        flex-shrink: 0;
+      }
+
+      .gate-overlay:not(.is-password-step) .gate-helper {
         display: block;
-        width: 56px;
-        height: 1.5px;
-        margin: 12px auto 0;
-        background: linear-gradient(90deg, transparent, #c59b48, transparent);
+        margin: 11px auto 0;
+        max-width: 26ch;
+        font-size: 0.85rem;
+        font-weight: 500;
+        line-height: 1.44;
+        color: #745247;
       }
 
       .gate-overlay:not(.is-password-step) #gateLoginBtn {
         width: min(100%, 236px);
         height: 50px;
-        margin-top: 22px;
+        margin-top: 20px;
         background: linear-gradient(180deg, #7f1421 0%, #580912 100%);
         border: 1px solid rgba(222, 184, 114, 0.62);
         box-shadow:
@@ -1862,6 +1924,14 @@
         font-size: 0.98rem;
         font-weight: 600;
         letter-spacing: -0.005em;
+      }
+
+      .gate-overlay:not(.is-password-step) .gate-footnote {
+        display: block;
+        margin: 12px 0 0;
+        font-size: 0.74rem;
+        font-weight: 500;
+        color: #967264;
       }
 
       .gate-overlay:not(.is-password-step) #gateLoginBtn:hover {
@@ -1885,11 +1955,14 @@
       }
 
       .gate-overlay.is-password-step .gate-card {
+        padding: 26px 22px 24px;
         background: rgba(255, 250, 245, 0.94);
         border: 1px solid rgba(191, 146, 72, 0.28);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         box-shadow: 0 22px 54px rgba(88, 9, 18, 0.22);
+        transform: translateY(var(--kb-shift, 0px));
+        transition: transform 0.28s var(--spring);
       }
 
       .gate-overlay.is-password-step .gate-back-btn {
@@ -1964,13 +2037,16 @@
             <i class="ph-bold ph-check"></i>
           </div>
         </div>
+        <p class="gate-kicker">Guest Check-In</p>
         <h1 class="gate-title" id="gateTitle">BA Fresher 26</h1>
-        <div class="gate-divider" aria-hidden="true"></div>
+        <div class="gate-divider" aria-hidden="true"><span class="gate-divider-diamond"></span></div>
         <p class="gate-subtitle">Aaghaz-e-Rafaqat</p>
+        <p class="gate-helper">Verify guest arrivals, programme details, and meal passes at the desk.</p>
         <button id="gateLoginBtn" class="gate-primary-btn" type="button">
           <span>Log in</span>
           <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
         </button>
+        <p class="gate-footnote">Volunteer passcode required</p>
       </div>
 
       <form id="gatePassword" class="gate-step" hidden novalidate>
@@ -2212,6 +2288,7 @@
             required
           />
           <p class="form-error" id="addNameError" role="alert"></p>
+          <p class="form-duplicate-hint" id="addDuplicateHint" role="status"></p>
         </div>
 
         <div class="form-group">
@@ -2317,17 +2394,21 @@
     const toastIconEl = document.getElementById("toastIcon");
     const toastMessageEl = document.getElementById("toastMessage");
 
-    const AUTO_SYNC_INTERVAL_MS = 2500;
+    const AUTO_SYNC_INTERVAL_MS = 3000;
+    const FETCH_LIMIT = 1000;
 
     let db = null;
     let currentFilter = "all";
+    const searchByFilter = { all: "", entered: "" };
     let searchTimer = null;
     let toastTimer = null;
     let syncIntervalId = null;
     let attendees = [];
+    let allGuestsCache = [];
     let shouldAnimateRows = true;
     let lastRenderedSignature = null;
     let isSyncing = false;
+    let latestFetchId = 0;
     const inFlightIds = new Set();
 
     function showToast(message, variant = "success") {
@@ -2419,6 +2500,7 @@
       const { silent = false } = options;
       if (animate) shouldAnimateRows = true;
 
+      const fetchId = ++latestFetchId;
       const query = searchInput.value.trim();
 
       let req = db
@@ -2426,17 +2508,29 @@
         .select("id, name, programme, food_status, checked_in, checked_in_at")
         .order("checked_in", { ascending: true })
         .order("name", { ascending: true })
-        .limit(250);
+        .limit(FETCH_LIMIT);
 
       if (query) {
-        req = req.ilike("name", `%${query}%`);
+        const escapedQuery = query.replace(/[\\%_]/g, "\\$&");
+        req = req.ilike("name", `%${escapedQuery}%`);
       }
 
       if (currentFilter === "entered") {
         req = req.eq("checked_in", true);
       }
 
-      const { data, error } = await req;
+      let data;
+      let error;
+      try {
+        const res = await req;
+        data = res.data;
+        error = res.error;
+      } catch (err) {
+        error = { message: err?.message || "Network connection failed" };
+      }
+
+      if (fetchId !== latestFetchId) return false;
+
       if (error) {
         setConnectionStatus("error", "Reconnecting");
         if (!silent || lastRenderedSignature === null) {
@@ -2455,6 +2549,17 @@
       }
 
       const rows = data || [];
+      if (currentFilter === "all" && !query) {
+        allGuestsCache = rows;
+        if (rows.length < FETCH_LIMIT) {
+          const total = rows.length;
+          const entered = rows.reduce((acc, p) => acc + (p.checked_in ? 1 : 0), 0);
+          totalCountEl.textContent = total;
+          enteredCountEl.textContent = entered;
+          updateProgressRing(entered, total);
+        }
+      }
+
       const signature =
         `${currentFilter}::${query}::` +
         rows
@@ -2470,6 +2575,18 @@
         renderList();
       }
       return true;
+    }
+
+    async function refreshViewAndCounts(animate = false, silent = false) {
+      const okList = await fetchAttendees(animate, { silent });
+      if (!okList) return false;
+
+      const query = searchInput.value.trim();
+      const countsAlreadyDerived =
+        currentFilter === "all" && !query && attendees.length < FETCH_LIMIT;
+      if (countsAlreadyDerived) return true;
+
+      return await fetchCounts();
     }
 
     function renderList() {
@@ -2507,8 +2624,8 @@
       }
 
       resultHintEl.textContent =
-        attendees.length === 250
-          ? "Showing first 250 matches. Type a name to narrow down."
+        attendees.length >= FETCH_LIMIT
+          ? `Showing first ${FETCH_LIMIT} matches. Type a name to narrow down.`
           : `Showing ${attendees.length} ${attendees.length === 1 ? "guest" : "guests"}`;
 
       const animate = shouldAnimateRows;
@@ -2577,6 +2694,8 @@
     }
 
     function clearSearch() {
+      clearTimeout(searchTimer);
+      searchByFilter[currentFilter] = "";
       searchInput.value = "";
       searchBox.classList.remove("has-value");
       searchInput.focus();
@@ -2628,7 +2747,13 @@
           showToast(`Checked in ${data[0].name}`, "success");
         }
 
-        await Promise.all([fetchAttendees(false), fetchCounts()]);
+        await refreshViewAndCounts(false, false);
+      } catch (err) {
+        showToast("Network error: check your connection and try again", "error");
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Check In";
+        }
       } finally {
         inFlightIds.delete(id);
       }
@@ -2650,9 +2775,9 @@
       confirmProceedBtn.disabled = false;
       confirmProceedBtn.textContent = "Reverse";
       confirmOverlay.hidden = false;
+      confirmCancelBtn.focus();
       requestAnimationFrame(() => {
         confirmOverlay.classList.add("is-open");
-        confirmCancelBtn.focus();
       });
     }
 
@@ -2701,7 +2826,11 @@
           showToast(`Reversed check-in for ${data[0].name}`, "success");
         }
 
-        await Promise.all([fetchAttendees(false), fetchCounts()]);
+        await refreshViewAndCounts(false, false);
+      } catch (err) {
+        showToast("Network error: could not reverse check-in", "error");
+        confirmProceedBtn.disabled = false;
+        confirmProceedBtn.textContent = "Reverse";
       } finally {
         inFlightIds.delete(id);
       }
@@ -2721,11 +2850,8 @@
 
       isSyncing = true;
       try {
-        const [okList, okCounts] = await Promise.all([
-          fetchAttendees(false, { silent: true }),
-          fetchCounts(),
-        ]);
-        if (okList && okCounts) {
+        const ok = await refreshViewAndCounts(false, true);
+        if (ok) {
           setConnectionStatus("live", "Live Sync");
         }
       } finally {
@@ -2740,6 +2866,7 @@
     const addGuestForm = document.getElementById("addGuestForm");
     const addNameInput = document.getElementById("addNameInput");
     const addNameError = document.getElementById("addNameError");
+    const addDuplicateHint = document.getElementById("addDuplicateHint");
     const addProgrammeSelect = document.getElementById("addProgrammeSelect");
     const addCustomProgrammeGroup = document.getElementById("addCustomProgrammeGroup");
     const addCustomProgrammeInput = document.getElementById("addCustomProgrammeInput");
@@ -2756,6 +2883,26 @@
       addGuestSubmitLabel.textContent = shouldCheckInImmediately ? "Add & Check In" : "Add Guest";
     }
 
+    function checkDuplicateHint(rawValue) {
+      const needle = rawValue.trim().toLowerCase();
+      if (needle.length < 3) {
+        addDuplicateHint.textContent = "";
+        return;
+      }
+      const pool = allGuestsCache.length ? allGuestsCache : attendees;
+      const exact = pool.find((p) => (p.name || "").trim().toLowerCase() === needle);
+      const match = exact || pool.find((p) => (p.name || "").trim().toLowerCase().includes(needle));
+      if (!match) {
+        addDuplicateHint.textContent = "";
+        return;
+      }
+      const prog = match.programme ? `, ${match.programme}` : "";
+      const state = match.checked_in ? "already entered" : "not entered yet";
+      addDuplicateHint.textContent = exact
+        ? `Already on list: ${match.name} (#${match.id}${prog}, ${state}).`
+        : `Similar guest on list: ${match.name} (#${match.id}${prog}).`;
+    }
+
     function openAddGuestModal() {
       if (!db) {
         showToast("Connect Supabase first", "error");
@@ -2763,6 +2910,7 @@
       }
       addNameInput.value = "";
       addNameError.textContent = "";
+      addDuplicateHint.textContent = "";
       addProgrammeSelect.value = "B.A. Politics & Governance";
       addCustomProgrammeGroup.hidden = true;
       addCustomProgrammeInput.value = "";
@@ -2780,9 +2928,10 @@
       addGuestSubmitBtn.disabled = false;
 
       addGuestOverlay.hidden = false;
+      // Focus synchronously inside tap handler so iOS Safari opens keyboard immediately
+      addNameInput.focus();
       requestAnimationFrame(() => {
         addGuestOverlay.classList.add("is-open");
-        addNameInput.focus();
       });
     }
 
@@ -2806,6 +2955,7 @@
 
     addNameInput.addEventListener("input", () => {
       if (addNameError.textContent) addNameError.textContent = "";
+      checkDuplicateHint(addNameInput.value);
     });
 
     addProgrammeSelect.addEventListener("change", () => {
@@ -2872,8 +3022,6 @@
 
         if (error) {
           addNameError.textContent = "Could not add guest: " + error.message;
-          addGuestSubmitBtn.disabled = false;
-          updateAddSubmitText();
           return;
         }
 
@@ -2881,21 +3029,26 @@
         closeAddGuestModal();
 
         // Ensure the newly added guest is immediately visible in the current list
-        const existingQuery = searchInput.value.trim().toLowerCase();
-        if (existingQuery && !cleanName.toLowerCase().includes(existingQuery)) {
-          searchInput.value = "";
-          searchBox.classList.remove("has-value");
-        }
         if (!shouldCheckInImmediately && currentFilter === "entered") {
+          searchByFilter[currentFilter] = searchInput.value;
           currentFilter = "all";
           segmentedControl.querySelectorAll("button").forEach((b) => {
             b.setAttribute("aria-selected", String(b.dataset.filter === "all"));
           });
           segmentedControl.style.setProperty("--seg-index", "0");
+          searchInput.value = searchByFilter.all || "";
+          searchInput.placeholder = "Search guest name";
+          searchBox.classList.toggle("has-value", searchInput.value.length > 0);
+        }
+        const existingQuery = searchInput.value.trim().toLowerCase();
+        if (existingQuery && !cleanName.toLowerCase().includes(existingQuery)) {
+          searchByFilter[currentFilter] = "";
+          searchInput.value = "";
+          searchBox.classList.remove("has-value");
         }
 
         lastRenderedSignature = null;
-        await Promise.all([fetchAttendees(true), fetchCounts()]);
+        await refreshViewAndCounts(true, false);
 
         showToast(
           shouldCheckInImmediately
@@ -2903,6 +3056,8 @@
             : `Added ${data?.name || cleanName}`,
           "success"
         );
+      } catch (err) {
+        addNameError.textContent = "Network error: check your connection and try again.";
       } finally {
         isSubmittingAdd = false;
         addGuestSubmitBtn.disabled = false;
@@ -2916,11 +3071,8 @@
       isSyncing = true;
       refreshBtn.classList.add("is-syncing");
       try {
-        const [okList, okCounts] = await Promise.all([
-          fetchAttendees(false, { silent: false }),
-          fetchCounts(),
-        ]);
-        if (okList && okCounts) {
+        const ok = await refreshViewAndCounts(false, false);
+        if (ok) {
           setConnectionStatus("live", "Live Sync");
           showToast("List synced", "success");
         }
@@ -2932,6 +3084,7 @@
 
     // Search & Keyboard Shortcuts
     searchInput.addEventListener("input", () => {
+      searchByFilter[currentFilter] = searchInput.value;
       searchBox.classList.toggle("has-value", searchInput.value.length > 0);
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => fetchAttendees(false), 120);
@@ -2957,13 +3110,24 @@
       }
     });
 
-    // Sliding iOS Segmented Control
+    // Sliding iOS Segmented Control (independent search per tab)
     segmentedControl.querySelectorAll("button").forEach((btn) => {
       btn.addEventListener("click", () => {
+        const nextFilter = btn.dataset.filter;
+        if (nextFilter === currentFilter) return;
+
+        clearTimeout(searchTimer);
+        searchByFilter[currentFilter] = searchInput.value;
+        currentFilter = nextFilter;
+
         segmentedControl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", "false"));
         btn.setAttribute("aria-selected", "true");
         segmentedControl.style.setProperty("--seg-index", btn.dataset.index);
-        currentFilter = btn.dataset.filter;
+
+        searchInput.value = searchByFilter[currentFilter] || "";
+        searchInput.placeholder =
+          currentFilter === "entered" ? "Search checked-in guests" : "Search guest name";
+        searchBox.classList.toggle("has-value", searchInput.value.length > 0);
         fetchAttendees(true);
       });
     });
@@ -2995,6 +3159,37 @@
       });
     }
 
+    const initialViewportHeight = window.innerHeight;
+
+    function syncPasswordViewport() {
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      if (!isMobile || !gateOverlay.classList.contains("is-password-step")) {
+        gateOverlay.style.removeProperty("--kb-shift");
+        return;
+      }
+
+      const vv = window.visualViewport;
+      if (vv) {
+        const layoutKb = window.innerHeight - vv.height;
+        const alreadyResizedLayout = initialViewportHeight - window.innerHeight > 90;
+        if (layoutKb > 90) {
+          const shift = Math.min(Math.round(layoutKb * 0.46), 140);
+          gateOverlay.style.setProperty("--kb-shift", `-${shift}px`);
+          return;
+        }
+        if (alreadyResizedLayout) {
+          gateOverlay.style.setProperty("--kb-shift", "0px");
+          return;
+        }
+      }
+
+      if (document.activeElement === passcodeInput) {
+        gateOverlay.style.setProperty("--kb-shift", "-84px");
+      } else {
+        gateOverlay.style.setProperty("--kb-shift", "0px");
+      }
+    }
+
     function openPasswordStep() {
       clearTimeout(autoVerifyTimer);
       gateOverlay.classList.add("is-password-step");
@@ -3008,6 +3203,8 @@
       pinField.classList.remove("is-error", "is-success", "is-shaking");
       syncPinBoxes("");
       passcodeInput.focus();
+      syncPasswordViewport();
+      setTimeout(syncPasswordViewport, 280);
     }
 
     function backToWelcomeStep() {
@@ -3021,12 +3218,14 @@
       passcodeInput.value = "";
       pinError.textContent = "";
       syncPinBoxes("");
+      syncPasswordViewport();
     }
 
     function unlockApp() {
       if (isUnlocking) return;
       isUnlocking = true;
       clearTimeout(autoVerifyTimer);
+      passcodeInput.blur();
 
       pinField.classList.remove("is-error");
       pinField.classList.add("is-success");
@@ -3036,13 +3235,27 @@
         gateOverlay.classList.add("is-unlocking");
         setTimeout(() => {
           document.documentElement.classList.remove("app-locked");
-          gateOverlay.classList.remove("is-unlocking");
+          gateOverlay.classList.remove("is-unlocking", "is-password-step");
+          syncPasswordViewport();
           if (!appInitialized) {
             init();
           }
         }, 240);
       }, 160);
     }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncPasswordViewport);
+      window.visualViewport.addEventListener("scroll", syncPasswordViewport);
+    }
+    window.addEventListener("resize", syncPasswordViewport);
+    passcodeInput.addEventListener("focus", () => {
+      syncPasswordViewport();
+      setTimeout(syncPasswordViewport, 280);
+    });
+    passcodeInput.addEventListener("blur", () => {
+      setTimeout(syncPasswordViewport, 60);
+    });
 
     function triggerPinError(message) {
       pinError.textContent = message;
@@ -3117,7 +3330,7 @@
       db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       setConnectionStatus("live", "Live Sync");
 
-      await Promise.all([fetchAttendees(true), fetchCounts()]);
+      await refreshViewAndCounts(true, false);
 
       // Fast background auto-sync + instant wake-up sync on tab focus/reconnect
       if (!syncIntervalId) {
