@@ -277,6 +277,301 @@
       animation: spin 0.7s linear infinite;
     }
 
+    .icon-btn-primary {
+      background: linear-gradient(180deg, #861624 0%, #650c17 100%);
+      border-color: rgba(222, 184, 114, 0.58);
+      color: #fff8ef;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 232, 198, 0.24),
+        0 3px 10px rgba(88, 9, 18, 0.16);
+    }
+
+    .icon-btn-primary:hover {
+      background: linear-gradient(180deg, #861624 0%, #650c17 100%);
+      filter: brightness(1.07);
+    }
+
+    /* Apple-Style Add Guest Modal Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(43, 17, 20, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .sheet-backdrop[hidden] {
+      display: none;
+    }
+
+    .sheet-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 400px;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      box-shadow: 0 24px 64px rgba(43, 17, 20, 0.24);
+      padding: 20px 20px 22px;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.28s var(--spring-pop);
+    }
+
+    .sheet-backdrop.is-open .sheet-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title-wrap h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .sheet-title-wrap p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .sheet-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.15s var(--spring);
+    }
+
+    .sheet-close-btn:hover {
+      background: var(--surface-subtle-hover);
+      color: var(--text);
+    }
+
+    .sheet-close-btn:active {
+      transform: scale(0.92);
+    }
+
+    .sheet-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .form-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px var(--accent-ring);
+    }
+
+    .form-error {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--danger-text);
+      min-height: 0;
+    }
+
+    .form-error:empty {
+      display: none;
+    }
+
+    .food-choice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .food-choice button {
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s var(--spring);
+    }
+
+    .food-choice button.is-selected {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--food-text);
+      box-shadow: 0 2px 6px rgba(88, 9, 18, 0.06);
+    }
+
+    .food-choice button[data-food="No Food"].is-selected {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .food-choice button:active {
+      transform: scale(0.97);
+    }
+
+    /* Authentic iOS Toggle Row */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--hairline);
+    }
+
+    .switch-copy strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .switch-copy span {
+      display: block;
+      margin-top: 1px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .ios-switch {
+      position: relative;
+      width: 50px;
+      height: 30px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: rgba(112, 82, 75, 0.25);
+      transition: background-color 0.22s ease;
+    }
+
+    .ios-switch[aria-checked="true"] {
+      background: var(--entered-dot);
+    }
+
+    .ios-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transition: transform 0.26s var(--spring);
+    }
+
+    .ios-switch[aria-checked="true"] .ios-switch-thumb {
+      transform: translateX(20px);
+    }
+
+    .sheet-submit-btn {
+      width: 100%;
+      height: 46px;
+      margin-top: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(222, 184, 114, 0.58);
+      background: linear-gradient(180deg, #861624 0%, #650c17 100%);
+      color: #fff8ef;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 232, 198, 0.24),
+        0 8px 20px rgba(88, 9, 18, 0.18);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: filter 0.16s ease, transform 0.18s var(--spring), opacity 0.16s ease;
+    }
+
+    .sheet-submit-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .sheet-submit-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .sheet-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
@@ -1750,6 +2045,16 @@
         >
           <i class="ph-bold ph-arrows-clockwise" aria-hidden="true"></i>
         </button>
+
+        <button
+          id="addGuestBtn"
+          class="icon-btn icon-btn-primary"
+          type="button"
+          aria-label="Add new guest"
+          title="Add guest"
+        >
+          <i class="ph-bold ph-plus" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
   </header>
@@ -1873,6 +2178,99 @@
         <button id="confirmCancelBtn" class="alert-cancel" type="button">Cancel</button>
         <button id="confirmProceedBtn" class="alert-confirm" type="button">Reverse</button>
       </div>
+    </div>
+  </div>
+
+  <div
+    id="addGuestOverlay"
+    class="sheet-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="addGuestTitle"
+    hidden
+  >
+    <div class="sheet-card">
+      <div class="sheet-header">
+        <div class="sheet-title-wrap">
+          <h2 id="addGuestTitle">Add Guest</h2>
+          <p>Add a new attendee and check them in.</p>
+        </div>
+        <button id="addGuestCloseBtn" class="sheet-close-btn" type="button" aria-label="Close">
+          <i class="ph-bold ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form id="addGuestForm" class="sheet-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="addNameInput">Guest name</label>
+          <input
+            id="addNameInput"
+            class="form-input"
+            type="text"
+            placeholder="Enter full name"
+            autocomplete="off"
+            required
+          />
+          <p class="form-error" id="addNameError" role="alert"></p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="addProgrammeSelect">Programme</label>
+          <select id="addProgrammeSelect" class="form-select">
+            <option value="B.A. Politics & Governance">B.A. Politics &amp; Governance</option>
+            <option value="B.A. Public Policy">B.A. Public Policy</option>
+            <option value="International Relations">International Relations</option>
+            <option value="__other__">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="addCustomProgrammeGroup" hidden>
+          <label class="form-label" for="addCustomProgrammeInput">Custom programme</label>
+          <input
+            id="addCustomProgrammeInput"
+            class="form-input"
+            type="text"
+            placeholder="Enter programme name"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Food status</span>
+          <div class="food-choice" id="addFoodChoice" role="group" aria-label="Food status">
+            <button type="button" class="is-selected" data-food="Food" aria-pressed="true">
+              <i class="ph-bold ph-fork-knife" aria-hidden="true"></i>
+              <span>Food</span>
+            </button>
+            <button type="button" data-food="No Food" aria-pressed="false">
+              <i class="ph-bold ph-prohibit" aria-hidden="true"></i>
+              <span>No Food</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="switch-row">
+          <div class="switch-copy">
+            <strong>Check in immediately</strong>
+            <span>Mark as entered right after adding</span>
+          </div>
+          <button
+            id="addCheckInSwitch"
+            class="ios-switch"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            aria-label="Check in immediately"
+          >
+            <span class="ios-switch-thumb"></span>
+          </button>
+        </div>
+
+        <button id="addGuestSubmitBtn" class="sheet-submit-btn" type="submit">
+          <i class="ph-bold ph-check" aria-hidden="true"></i>
+          <span id="addGuestSubmitLabel">Add &amp; Check In</span>
+        </button>
+      </form>
     </div>
   </div>
 
@@ -2335,6 +2733,184 @@
       }
     }
 
+    // Add Guest & Sign-In Sheet Flow
+    const addGuestBtn = document.getElementById("addGuestBtn");
+    const addGuestOverlay = document.getElementById("addGuestOverlay");
+    const addGuestCloseBtn = document.getElementById("addGuestCloseBtn");
+    const addGuestForm = document.getElementById("addGuestForm");
+    const addNameInput = document.getElementById("addNameInput");
+    const addNameError = document.getElementById("addNameError");
+    const addProgrammeSelect = document.getElementById("addProgrammeSelect");
+    const addCustomProgrammeGroup = document.getElementById("addCustomProgrammeGroup");
+    const addCustomProgrammeInput = document.getElementById("addCustomProgrammeInput");
+    const addFoodChoice = document.getElementById("addFoodChoice");
+    const addCheckInSwitch = document.getElementById("addCheckInSwitch");
+    const addGuestSubmitBtn = document.getElementById("addGuestSubmitBtn");
+    const addGuestSubmitLabel = document.getElementById("addGuestSubmitLabel");
+
+    let selectedFoodStatus = "Food";
+    let shouldCheckInImmediately = true;
+    let isSubmittingAdd = false;
+
+    function updateAddSubmitText() {
+      addGuestSubmitLabel.textContent = shouldCheckInImmediately ? "Add & Check In" : "Add Guest";
+    }
+
+    function openAddGuestModal() {
+      if (!db) {
+        showToast("Connect Supabase first", "error");
+        return;
+      }
+      addNameInput.value = "";
+      addNameError.textContent = "";
+      addProgrammeSelect.value = "B.A. Politics & Governance";
+      addCustomProgrammeGroup.hidden = true;
+      addCustomProgrammeInput.value = "";
+
+      selectedFoodStatus = "Food";
+      addFoodChoice.querySelectorAll("button").forEach((b) => {
+        const active = b.dataset.food === "Food";
+        b.classList.toggle("is-selected", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+
+      shouldCheckInImmediately = true;
+      addCheckInSwitch.setAttribute("aria-checked", "true");
+      updateAddSubmitText();
+      addGuestSubmitBtn.disabled = false;
+
+      addGuestOverlay.hidden = false;
+      requestAnimationFrame(() => {
+        addGuestOverlay.classList.add("is-open");
+        addNameInput.focus();
+      });
+    }
+
+    function closeAddGuestModal() {
+      if (isSubmittingAdd) return;
+      addGuestOverlay.classList.remove("is-open");
+      setTimeout(() => {
+        if (!addGuestOverlay.classList.contains("is-open")) {
+          addGuestOverlay.hidden = true;
+        }
+      }, 200);
+    }
+
+    addGuestBtn.addEventListener("click", openAddGuestModal);
+    addGuestCloseBtn.addEventListener("click", closeAddGuestModal);
+    addGuestOverlay.addEventListener("click", (e) => {
+      if (e.target === addGuestOverlay) {
+        closeAddGuestModal();
+      }
+    });
+
+    addNameInput.addEventListener("input", () => {
+      if (addNameError.textContent) addNameError.textContent = "";
+    });
+
+    addProgrammeSelect.addEventListener("change", () => {
+      const isOther = addProgrammeSelect.value === "__other__";
+      addCustomProgrammeGroup.hidden = !isOther;
+      if (isOther) {
+        addCustomProgrammeInput.focus();
+      }
+    });
+
+    addFoodChoice.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedFoodStatus = btn.dataset.food;
+        addFoodChoice.querySelectorAll("button").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-selected", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+      });
+    });
+
+    addCheckInSwitch.addEventListener("click", () => {
+      shouldCheckInImmediately = !shouldCheckInImmediately;
+      addCheckInSwitch.setAttribute("aria-checked", String(shouldCheckInImmediately));
+      updateAddSubmitText();
+    });
+
+    addGuestForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db || isSubmittingAdd) return;
+
+      const cleanName = addNameInput.value.trim();
+      if (!cleanName) {
+        addNameError.textContent = "Please enter the guest's name.";
+        addNameInput.focus();
+        return;
+      }
+
+      const cleanProgramme =
+        addProgrammeSelect.value === "__other__"
+          ? addCustomProgrammeInput.value.trim()
+          : addProgrammeSelect.value;
+
+      isSubmittingAdd = true;
+      inFlightIds.add("add");
+      addGuestSubmitBtn.disabled = true;
+      addGuestSubmitLabel.textContent = shouldCheckInImmediately ? "Adding & Checking In..." : "Adding...";
+
+      try {
+        const nowIso = new Date().toISOString();
+        const { data, error } = await db
+          .from("attendees")
+          .insert([
+            {
+              name: cleanName,
+              programme: cleanProgramme || null,
+              food_status: selectedFoodStatus,
+              checked_in: shouldCheckInImmediately,
+              checked_in_at: shouldCheckInImmediately ? nowIso : null,
+            },
+          ])
+          .select("id, name, programme, food_status, checked_in, checked_in_at")
+          .single();
+
+        if (error) {
+          addNameError.textContent = "Could not add guest: " + error.message;
+          addGuestSubmitBtn.disabled = false;
+          updateAddSubmitText();
+          return;
+        }
+
+        isSubmittingAdd = false;
+        closeAddGuestModal();
+
+        // Ensure the newly added guest is immediately visible in the current list
+        const existingQuery = searchInput.value.trim().toLowerCase();
+        if (existingQuery && !cleanName.toLowerCase().includes(existingQuery)) {
+          searchInput.value = "";
+          searchBox.classList.remove("has-value");
+        }
+        if (!shouldCheckInImmediately && currentFilter === "entered") {
+          currentFilter = "all";
+          segmentedControl.querySelectorAll("button").forEach((b) => {
+            b.setAttribute("aria-selected", String(b.dataset.filter === "all"));
+          });
+          segmentedControl.style.setProperty("--seg-index", "0");
+        }
+
+        lastRenderedSignature = null;
+        await Promise.all([fetchAttendees(true), fetchCounts()]);
+
+        showToast(
+          shouldCheckInImmediately
+            ? `Added & checked in ${data?.name || cleanName}`
+            : `Added ${data?.name || cleanName}`,
+          "success"
+        );
+      } finally {
+        isSubmittingAdd = false;
+        addGuestSubmitBtn.disabled = false;
+        updateAddSubmitText();
+        inFlightIds.delete("add");
+      }
+    });
+
     async function syncAll() {
       if (!db || isSyncing) return;
       isSyncing = true;
@@ -2365,6 +2941,10 @@
 
     document.addEventListener("keydown", (e) => {
       if (document.documentElement.classList.contains("app-locked")) return;
+      if (!addGuestOverlay.hidden) {
+        if (e.key === "Escape") closeAddGuestModal();
+        return;
+      }
       if (!confirmOverlay.hidden) {
         if (e.key === "Escape") closeUndoDialog();
         return;
